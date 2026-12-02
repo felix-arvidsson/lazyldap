@@ -2,66 +2,70 @@
 
 <h1>lazyldap</h1>
 
-**Un navegador LDAP para la terminal.**<br>
-Perfiles, árbol del directorio, búsquedas con filtros LDAP estándar y export a Excel o LDIF.<br>
-Active Directory, OpenLDAP, eDirectory y cualquier servidor LDAPv3.
+**An LDAP browser for the terminal.**<br>
+Profiles, directory tree, searches with standard LDAP filters, and export to Excel or LDIF.<br>
+Active Directory, OpenLDAP, eDirectory and any LDAPv3 server.
 
-<sub>por <a href="https://github.com/D4rkDr4gon">D4rkDr4gon</a> · MIT</sub>
+<sub>by <a href="https://github.com/D4rkDr4gon">D4rkDr4gon</a> · MIT</sub>
 
 <br><br>
 
-<img src="docs/screenshots/browse.png" alt="lazyldap navegando un Active Directory" width="900">
+<img src="docs/screenshots/browse.png" alt="lazyldap browsing an Active Directory" width="900">
 
 </div>
 
 ---
 
-lazyldap es un LDAP browser al estilo de **Softerra LDAP Browser** pero en la terminal, con la forma de
-[lazygit](https://github.com/jesseduffield/lazygit): paneles numerados, todo con el teclado y sin salir de la
-consola (sirve por SSH). Hecho en Python con [Textual](https://textual.textualize.io/) y
+> **Fork notice:** this repository is a fork of [D4rkDr4gon/lazyldap](https://github.com/D4rkDr4gon/lazyldap).
+> All credit for the original project goes to [D4rkDr4gon](https://github.com/D4rkDr4gon). This fork provides an
+> English translation of the documentation.
+
+lazyldap is an LDAP browser in the style of **Softerra LDAP Browser**, but in the terminal, shaped like
+[lazygit](https://github.com/jesseduffield/lazygit): numbered panels, fully keyboard-driven, without leaving the
+console (works over SSH). Built in Python with [Textual](https://textual.textualize.io/) and
 [ldap3](https://github.com/cannatag/ldap3).
 
-## Qué hace
+## What it does
 
-- **Perfiles de conexión**: host, puerto, LDAP / **LDAPS** / **StartTLS**, verificación de certificado, bind
-  simple o anónimo, base DN (o los *naming contexts* del servidor) y modo **solo lectura** o lectura-escritura.
-- **Login seguro**: la contraseña se pide al conectar o queda en el **keyring** del sistema (libsecret). Nunca se
-  escribe en disco.
-- **Árbol del directorio** que se carga por niveles (con paginado), íconos por tipo de entrada (usuarios, grupos,
-  OUs, equipos).
-- **Atributos** de cada entrada, con los valores binarios de AD legibles (`objectGUID`, `objectSid`, fechas) y
-  los atributos operacionales a una tecla.
-- **Búsquedas con la misma sintaxis que Softerra**: filtro LDAP estándar (RFC 4515), base DN, alcance y
-  atributos a mostrar como columnas.
-- **Export a Excel** (`.xlsx`) de los resultados de una búsqueda o de un subárbol, y **export a LDIF**.
-- **Edición** (con perfiles read-write): editar, agregar y borrar valores, crear entradas pidiendo los atributos
-  obligatorios del esquema, renombrar, mover y borrar. Cambio de contraseña de AD (`unicodePwd`) incluido.
-- **Log de la sesión**: cada bind, listado, lectura, búsqueda y escritura con su resultado.
-- Recuerda el último perfil, la última entrada abierta y la última búsqueda de cada perfil.
-- **Modo demo** con un Active Directory falso para probarlo sin servidor.
+- **Connection profiles**: host, port, LDAP / **LDAPS** / **StartTLS**, certificate verification, simple or
+  anonymous bind, base DN (or the server's *naming contexts*) and **read-only** or read-write mode.
+- **Secure login**: the password is prompted for on connect or kept in the system **keyring** (libsecret). It is
+  never written to disk.
+- **Directory tree** loaded level by level (with paging), with icons per entry type (users, groups, OUs,
+  computers).
+- **Attributes** of each entry, with AD binary values made readable (`objectGUID`, `objectSid`, dates) and
+  operational attributes one key away.
+- **Searches with the same syntax as Softerra**: standard LDAP filter (RFC 4515), base DN, scope and attributes
+  to show as columns.
+- **Export to Excel** (`.xlsx`) of search results or a subtree, and **export to LDIF**.
+- **Editing** (with read-write profiles): edit, add and delete values, create entries (prompting for the
+  schema's mandatory attributes), rename, move and delete. AD password change (`unicodePwd`) included.
+- **Session log**: every bind, listing, read, search and write with its result.
+- Remembers the last profile, the last opened entry and the last search for each profile.
+- **Demo mode** with a fake Active Directory to try it without a server.
 
-## Probalo sin servidor
+## Try it without a server
 
 ```sh
 lazyldap --demo
 ```
 
-Abre un AD de ejemplo (`DC=acme,DC=local`) con usuarios, grupos, equipos y cuentas de servicio, conectado en
-modo read-write. No toca tus perfiles ni tu configuración.
+Opens a sample AD (`DC=acme,DC=local`) with users, groups, computers and service accounts, connected in
+read-write mode. It does not touch your profiles or your configuration.
 
-## Instalación
+## Installation
 
-Requiere Python 3.10+ y una terminal con una [Nerd Font](https://www.nerdfonts.com/) (para los íconos).
+Requires Python 3.10+ and a terminal with a [Nerd Font](https://www.nerdfonts.com/) (for the icons).
 
 ```sh
-# con pipx (recomendado)
+# with pipx (recommended)
 pipx install git+https://github.com/D4rkDr4gon/lazyldap
 
-# o con pip
+# or with pip
 pip install --user git+https://github.com/D4rkDr4gon/lazyldap
 ```
 
-En **Arch Linux** las dependencias están en los repos oficiales, así que se puede correr directo desde el clon:
+On **Arch Linux** the dependencies are in the official repos, so you can run it straight from the clone:
 
 ```sh
 sudo pacman -S python-textual python-ldap3
@@ -69,101 +73,101 @@ git clone https://github.com/D4rkDr4gon/lazyldap
 cd lazyldap && PYTHONPATH=src python -m lazyldap
 ```
 
-Opcionales: `secret-tool` (paquete `libsecret`) para guardar contraseñas en el keyring, y `wl-copy` / `xclip`
-para copiar al portapapeles.
+Optional: `secret-tool` (package `libsecret`) to store passwords in the keyring, and `wl-copy` / `xclip` to copy
+to the clipboard.
 
-## Uso
+## Usage
 
 ```sh
-lazyldap              # abre en la lista de perfiles
-lazyldap work-ad      # conecta a ese perfil al arrancar
-lazyldap --demo       # Active Directory de ejemplo
+lazyldap              # opens on the profile list
+lazyldap work-ad      # connects to that profile on startup
+lazyldap --demo       # sample Active Directory
 ```
 
-1. `n` en **Profiles** para crear un perfil.
-2. `enter` para conectar: pide la contraseña (o la toma del keyring).
-3. Navegá el árbol con `j`/`k` y `enter` / `l` / `h`; los atributos se ven a la derecha.
-4. `/` para buscar, `e` en los resultados para exportarlos a Excel.
+1. `n` in **Profiles** to create a profile.
+2. `enter` to connect: it asks for the password (or takes it from the keyring).
+3. Navigate the tree with `j`/`k` and `enter` / `l` / `h`; attributes are shown on the right.
+4. `/` to search, `e` in the results to export them to Excel.
 
-### Atajos
+### Shortcuts
 
-| Tecla | Profiles | Directory | Entry |
+| Key | Profiles | Directory | Entry |
 |---|---|---|---|
-| `enter` | conectar | expandir / colapsar | ver el valor completo |
-| `l` `→` / `h` `←` | | expandir / colapsar o subir al padre | |
-| `/` | | buscar | buscar |
-| `s` | | reabrir los últimos resultados | reabrir los últimos resultados |
-| `n` | nuevo perfil | nueva entrada hija | |
-| `e` | editar perfil | renombrar / mover | editar valor |
-| `a` | | agregar valor | agregar valor o atributo |
-| `d` | borrar perfil | borrar entrada | borrar valor |
-| `X` | | exportar (LDIF o Excel) | exportar la entrada |
-| `y` / `Y` | | copiar DN | copiar valor / copiar DN |
-| `o` | | | atributos operacionales |
-| `r` | releer perfiles | refrescar nodo | releer entrada |
-| `L` | | log de la sesión | log de la sesión |
-| `x` | desconectar | desconectar | desconectar |
+| `enter` | connect | expand / collapse | view full value |
+| `l` `→` / `h` `←` | | expand / collapse or go up to parent | |
+| `/` | | search | search |
+| `s` | | reopen last results | reopen last results |
+| `n` | new profile | new child entry | |
+| `e` | edit profile | rename / move | edit value |
+| `a` | | add value | add value or attribute |
+| `d` | delete profile | delete entry | delete value |
+| `X` | | export (LDIF or Excel) | export entry |
+| `y` / `Y` | | copy DN | copy value / copy DN |
+| `o` | | | operational attributes |
+| `r` | reload profiles | refresh node | reload entry |
+| `L` | | session log | session log |
+| `x` | disconnect | disconnect | disconnect |
 
-`1` `2` `3` o `tab` cambian de panel, `?` muestra la ayuda, `q` sale.
+`1` `2` `3` or `tab` switch panels, `?` shows help, `q` quits.
 
-## Búsquedas
+## Searches
 
-<img src="docs/screenshots/search.png" alt="Formulario de búsqueda" width="900">
+<img src="docs/screenshots/search.png" alt="Search form" width="900">
 
-El formulario es el de Softerra: **Filter**, **Base DN**, **Scope** (subtree, one level, base) y
-**Attributes**. El filtro es LDAP estándar y va tal cual al servidor; si te olvidás los paréntesis exteriores
-(`objectClass=user`) se agregan solos.
+The form is the same as Softerra's: **Filter**, **Base DN**, **Scope** (subtree, one level, base) and
+**Attributes**. The filter is standard LDAP and is sent to the server as is; if you forget the outer parentheses
+(`objectClass=user`) they are added automatically.
 
 ```text
 (&(objectCategory=person)(objectClass=user)(sAMAccountName=jdo*))
-(&(objectClass=user)(userAccountControl:1.2.840.113556.1.4.803:=2))          # cuentas de AD deshabilitadas
-(memberOf:1.2.840.113556.1.4.1941:=CN=VPN Users,OU=Groups,DC=acme,DC=local)  # miembros, con grupos anidados
-(&(objectClass=user)(whenCreated>=20260101000000.0Z))                        # creados este año
+(&(objectClass=user)(userAccountControl:1.2.840.113556.1.4.803:=2))          # disabled AD accounts
+(memberOf:1.2.840.113556.1.4.1941:=CN=VPN Users,OU=Groups,DC=acme,DC=local)  # members, including nested groups
+(&(objectClass=user)(whenCreated>=20260101000000.0Z))                        # created this year
 (&(objectClass=inetOrgPerson)(mail=*@example.com))                           # OpenLDAP / eDirectory
 ```
 
-Los atributos que pongas en **Attributes** (`sAMAccountName, title, department, mail`) se muestran como
-columnas. `enter` sobre un resultado abre el árbol hasta esa entrada.
+The attributes you put in **Attributes** (`sAMAccountName, title, department, mail`) are shown as columns.
+`enter` on a result opens the tree down to that entry.
 
-<img src="docs/screenshots/results.png" alt="Resultados con columnas" width="900">
+<img src="docs/screenshots/results.png" alt="Results with columns" width="900">
 
-## Export a Excel y LDIF
+## Export to Excel and LDIF
 
-En la lista de resultados, `e` exporta **todos** los resultados de la búsqueda (no solo los de la pantalla) a una
-planilla `.xlsx`:
+In the results list, `e` exports **all** search results (not just the ones on screen) to an `.xlsx`
+spreadsheet:
 
-- hoja **Results**: una fila por entrada, el DN y una columna por atributo (los pedidos, o todos); los
-  multivaluados van uno por línea dentro de la celda;
-- hoja **Search**: servidor, usuario, base, filtro, alcance, cantidad y fecha. Queda el registro de qué se buscó.
+- **Results** sheet: one row per entry, the DN and one column per attribute (the requested ones, or all);
+  multi-valued attributes go one per line within the cell;
+- **Search** sheet: server, user, base, filter, scope, count and date — a record of what was searched.
 
-Encabezado fijo, autofiltro y todo como texto (un DN o un teléfono no se convierten en números). El `.xlsx` se
-genera sin dependencias extra.
+Frozen header, autofilter and everything as text (a DN or a phone number is not converted to a number). The
+`.xlsx` is generated with no extra dependencies.
 
-<img src="docs/screenshots/export-excel.png" alt="Export de resultados a Excel" width="900">
+<img src="docs/screenshots/export-excel.png" alt="Exporting results to Excel" width="900">
 
-`X` sobre el árbol exporta la entrada o todo el subárbol a **LDIF** o a **Excel**.
+`X` on the tree exports the entry or the whole subtree to **LDIF** or **Excel**.
 
-## Perfiles y contraseñas
+## Profiles and passwords
 
-<img src="docs/screenshots/profile.png" alt="Formulario de perfil" width="900">
+<img src="docs/screenshots/profile.png" alt="Profile form" width="900">
 
-Los perfiles se guardan en `~/.config/lazyldap/profiles.json` (permisos `600`) y **nunca** llevan contraseñas.
-Con *Password: Store in keyring* la contraseña se guarda con `secret-tool` después del primer login correcto; si
-después el servidor la rechaza, la vuelve a pedir y la reemplaza.
+Profiles are stored in `~/.config/lazyldap/profiles.json` (permissions `600`) and **never** contain passwords.
+With *Password: Store in keyring* the password is saved with `secret-tool` after the first successful login; if
+the server later rejects it, you are prompted again and it is replaced.
 
-**Read-only** es el modo por defecto: la conexión se abre en solo lectura y la TUI bloquea cualquier edición.
-Para producción, dejalo así.
+**Read-only** is the default mode: the connection is opened read-only and the TUI blocks any editing. For
+production, leave it that way.
 
-| Archivo | Qué guarda |
+| File | What it stores |
 |---|---|
-| `~/.config/lazyldap/profiles.json` | Perfiles (`LAZYLDAP_CONF` para usar otro) |
-| `~/.config/lazyldap/theme.json` | Colores (`LAZYLDAP_THEME` para usar otro) |
-| `~/.config/lazyldap/keymap.json` | Teclas reasignadas (`LAZYLDAP_KEYMAP`) |
-| `~/.local/state/lazyldap/state.json` | Último perfil, última entrada y última búsqueda (`LAZYLDAP_STATE`) |
+| `~/.config/lazyldap/profiles.json` | Profiles (`LAZYLDAP_CONF` to use another) |
+| `~/.config/lazyldap/theme.json` | Colors (`LAZYLDAP_THEME` to use another) |
+| `~/.config/lazyldap/keymap.json` | Remapped keys (`LAZYLDAP_KEYMAP`) |
+| `~/.local/state/lazyldap/state.json` | Last profile, last entry and last search (`LAZYLDAP_STATE`) |
 
-## Colores y teclas
+## Colors and keys
 
-El tema por defecto es rojo sobre negro. Para cambiarlo, un `theme.json` con cualquiera de estas claves:
+The default theme is red on black. To change it, create a `theme.json` with any of these keys:
 
 ```json
 {
@@ -174,36 +178,36 @@ El tema por defecto es rojo sobre negro. Para cambiarlo, un `theme.json` con cua
 }
 ```
 
-`primary` es el acento (bordes con foco, atajos), `chip_*` es una rampa de superficies de oscuro a claro
-(campos, filas seleccionadas) y `status_*` los estados. Si ya tenés un JSON de colores de tu entorno con esas
-claves, apuntá `LAZYLDAP_THEME` a él y lazyldap sigue tu tema.
+`primary` is the accent (focused borders, shortcuts), `chip_*` is a ramp of surfaces from dark to light
+(fields, selected rows) and `status_*` are the states. If you already have a color JSON from your environment
+with those keys, point `LAZYLDAP_THEME` at it and lazyldap will follow your theme.
 
-Cualquier tecla se puede reasignar en `keymap.json` usando el id que muestra la ayuda (`?`):
+Any key can be remapped in `keymap.json` using the id shown in the help (`?`):
 
 ```json
 { "LazyLdapView.search": "f", "LazyLdapView.export": "ctrl+e" }
 ```
 
-## Desarrollo
+## Development
 
 ```sh
 git clone https://github.com/D4rkDr4gon/lazyldap && cd lazyldap
-PYTHONPATH=src python -m unittest discover -s tests -v   # tests (usan el AD falso del modo demo)
-PYTHONPATH=src python scripts/screenshots.py               # regenera las capturas del README
+PYTHONPATH=src python -m unittest discover -s tests -v   # tests (use the fake AD from demo mode)
+PYTHONPATH=src python scripts/screenshots.py               # regenerates the README screenshots
 ```
 
-| Archivo | Qué es |
+| File | What it is |
 |---|---|
-| `src/lazyldap/app.py` | La TUI (paneles, acciones, workers) |
-| `src/lazyldap/core.py` | Backend sin interfaz: perfiles, keyring, sesión LDAP, LDIF |
-| `src/lazyldap/ui.py` | Piezas de interfaz (paneles, tablas, popups, tema) |
-| `src/lazyldap/xlsx.py` | Escritor de `.xlsx` sin dependencias |
-| `src/lazyldap/demo.py` | El Active Directory falso de `--demo` |
+| `src/lazyldap/app.py` | The TUI (panels, actions, workers) |
+| `src/lazyldap/core.py` | UI-less backend: profiles, keyring, LDAP session, LDIF |
+| `src/lazyldap/ui.py` | UI pieces (panels, tables, popups, theme) |
+| `src/lazyldap/xlsx.py` | Dependency-free `.xlsx` writer |
+| `src/lazyldap/demo.py` | The fake Active Directory used by `--demo` |
 
-Toda operación LDAP corre en un hilo aparte con un lock sobre la conexión, así la interfaz no se traba con un
-servidor lento. El modo demo usa el servidor simulado de ldap3 con el esquema de Windows Server 2012 R2; ese
-simulador no evalúa las reglas de coincidencia extendidas (los filtros con OID), un AD real sí.
+Every LDAP operation runs in a separate thread with a lock on the connection, so the interface does not freeze
+on a slow server. Demo mode uses ldap3's mock server with the Windows Server 2012 R2 schema; that mock does not
+evaluate extended matching rules (filters with OIDs), whereas a real AD does.
 
-## Licencia
+## License
 
 [MIT](LICENSE)
